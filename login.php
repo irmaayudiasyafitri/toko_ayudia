@@ -1,7 +1,7 @@
 <?php
 include 'koneksi.php';
 
-// Akun awal dibuat jika tabel pengguna masih kosong
+
 if (mysqli_num_rows(mysqli_query($conn, "SELECT id_pengguna FROM pengguna LIMIT 1")) === 0) {
     foreach (['admin' => 'admin123', 'kasir' => 'kasir123'] as $nama => $sandi) {
         $hash = password_hash($sandi, PASSWORD_DEFAULT);
@@ -37,11 +37,16 @@ if (isset($_POST['login'])) {
         <div class="card-header">Login Toko Ayudia</div>
         <div class="card-body">
             <?php if ($pesan): ?><div class="alert alert-danger"><?= $pesan ?></div><?php endif; ?>
-            <form method="POST">
-                <input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
-                <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
-                <button type="submit" name="login" class="btn btn-toko w-100">Masuk</button>
-            </form>
+           <form method="POST">
+    <input type="text" name="username" class="form-control mb-3" placeholder="Username" required>
+    <input type="password" name="password" id="password" class="form-control mb-2" placeholder="Password" required>
+    <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" id="lihat"
+            onclick="document.getElementById('password').type = this.checked ? 'text' : 'password'">
+        <label class="form-check-label" for="lihat">Lihat password</label>
+    </div>
+    <button type="submit" name="login" class="btn btn-toko w-100">Masuk</button>
+</form>
         </div>
     </div>
 </div>
