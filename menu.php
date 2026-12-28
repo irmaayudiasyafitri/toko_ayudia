@@ -5,5 +5,5 @@
     <?php endif; ?>
     <a href="pembayaran.php" class="btn btn-toko-outline">Pembayaran</a>
     <a href="riwayat.php" class="btn btn-toko-outline">Riwayat</a>
-    <a href="logout.php" class="btn btn-toko">Logout</a>
+    <a href="logout.php" class="btn btn-toko" onclick="return confirm('Yakin ingin logout?')">Logout</a>
 </div>
