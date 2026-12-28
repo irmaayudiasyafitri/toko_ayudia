@@ -97,6 +97,44 @@ while ($p = mysqli_fetch_assoc($daftar_produk)) {
 </table>
 <input type="number" name="bayar" min="0" placeholder="Uang dibayar" required>
 <button type="submit" name="bayar_sekarang">Bayar</button>
+<p>Total sementara: <strong id="total-otomatis">Rp 0</strong></p>
+<p>Kembalian sementara: <strong id="kembalian-otomatis">Rp 0</strong></p>
 </form>
+<script>
+function hitungTotal() {
+    var total = 0;
+    var rows = document.querySelectorAll("table tr");
+
+    for (var i = 1; i < rows.length; i++) {
+        var inputJml = rows[i].querySelector("input[type='number']");
+        if (!inputJml) continue;
+
+        var jml = parseInt(inputJml.value) || 0;
+        var hargaTeks = rows[i].cells[1].textContent.replace(/[^0-9]/g, "");
+        var harga = parseInt(hargaTeks) || 0;
+
+        total += jml * harga;
+    }
+
+    var totalEl = document.getElementById("total-otomatis");
+    if (totalEl) {
+        totalEl.textContent = "Rp " + total.toLocaleString("id-ID");
+    }
+
+    var bayarInput = document.querySelector("input[name='bayar']");
+    var kembaliEl = document.getElementById("kembalian-otomatis");
+    if (bayarInput && kembaliEl) {
+        var bayar = parseInt(bayarInput.value) || 0;
+        var kembali = bayar - total;
+        kembaliEl.textContent = "Rp " + (kembali > 0 ? kembali : 0).toLocaleString("id-ID");
+    }
+}
+
+document.addEventListener("input", function(e) {
+    if (e.target.matches("input[name^='jumlah'], input[name='bayar']")) {
+        hitungTotal();
+    }
+});
+</script>
 </body>
 </html>
