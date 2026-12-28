@@ -2,28 +2,36 @@
 include 'koneksi.php';
 
 if (isset($_POST['simpan_kategori'])) {
-    $id        = $_POST['id_kategori'];
-    $nama      = mysqli_real_escape_string($conn, $_POST['nama_kategori']);
+    $id = (int) $_POST['id_kategori'];
+    $nama = mysqli_real_escape_string($conn, $_POST['nama_kategori']);
     $deskripsi = mysqli_real_escape_string($conn, $_POST['deskripsi']);
 
-    if ($id === "") {
+    if ($id == 0) {
         mysqli_query($conn, "INSERT INTO kategori_produk (nama_kategori, deskripsi) VALUES ('$nama', '$deskripsi')");
     } else {
-        mysqli_query($conn, "UPDATE kategori_produk SET nama_kategori='$nama', deskripsi='$deskripsi' WHERE id_kategori='$id'");
+        mysqli_query($conn, "UPDATE kategori_produk SET nama_kategori='$nama', deskripsi='$deskripsi' WHERE id_kategori=$id");
     }
+
     header("Location: kategori.php");
-    exit;
+    exit();
 }
 
-$edit = ['id_kategori' => '', 'nama_kategori' => '', 'deskripsi' => ''];
+$edit = array(
+    'id_kategori' => '',
+    'nama_kategori' => '',
+    'deskripsi' => ''
+);
+
 if (isset($_GET['edit'])) {
     $id_edit = (int) $_GET['edit'];
-    $res = mysqli_query($conn, "SELECT * FROM kategori_produk WHERE id_kategori=$id_edit");
-    if ($row = mysqli_fetch_assoc($res)) {
-        $edit = $row;
+    $query_edit = mysqli_query($conn, "SELECT * FROM kategori_produk WHERE id_kategori=$id_edit");
+    if ($data_edit = mysqli_fetch_assoc($query_edit)) {
+        $edit = $data_edit;
     }
 }
 ?>
+<!DOCTYPE html>
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <title>Kategori - Toko Ayudia</title>
@@ -34,7 +42,7 @@ if (isset($_GET['edit'])) {
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4 no-print">
         <div>
-            <h3 class=" m-0 judul-toko">Toko Ayudia</h3>
+            <h3 class="m-0 judul-toko">Toko Ayudia</h3>
             <div class="subjudul-toko">Sistem Manajemen Produk & Kategori</div>
         </div>
         <div>
@@ -49,19 +57,19 @@ if (isset($_GET['edit'])) {
                 <div class="card-header">Form Kategori</div>
                 <div class="card-body">
                     <form method="POST">
-                        <input type="hidden" name="id_kategori" value="<?= htmlspecialchars($edit['id_kategori']) ?>">
+                        <input type="hidden" name="id_kategori" value="<?php echo htmlspecialchars($edit['id_kategori']); ?>">
                         <div class="mb-3">
                             <label class="form-label">Nama Kategori</label>
-                            <input type="text" name="nama_kategori" class="form-control" value="<?= htmlspecialchars($edit['nama_kategori']) ?>" required>
+                            <input type="text" name="nama_kategori" class="form-control" value="<?php echo htmlspecialchars($edit['nama_kategori']); ?>" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Deskripsi</label>
-                            <textarea name="deskripsi" class="form-control" rows="2"><?= htmlspecialchars($edit['deskripsi']) ?></textarea>
+                            <textarea name="deskripsi" class="form-control" rows="2"><?php echo htmlspecialchars($edit['deskripsi']); ?></textarea>
                         </div>
                         <button type="submit" name="simpan_kategori" class="btn btn-success w-100">Simpan</button>
-                        <?php if ($edit['id_kategori'] !== ''): ?>
+                        <?php if ($edit['id_kategori'] != '') { ?>
                             <a href="kategori.php" class="btn btn-secondary w-100 mt-2">Batal</a>
-                        <?php endif; ?>
+                        <?php } ?>
                     </form>
                 </div>
             </div>
@@ -69,7 +77,7 @@ if (isset($_GET['edit'])) {
 
         <div class="col-md-8">
             <div class="card shadow-sm">
-                <div class="card-header ">Daftar Kategori</div>
+                <div class="card-header">Daftar Kategori</div>
                 <div class="card-body">
                     <table class="table table-bordered table-striped">
                         <thead>
@@ -83,19 +91,19 @@ if (isset($_GET['edit'])) {
                         <tbody>
                         <?php
                         $no = 1;
-                        $q = mysqli_query($conn, "SELECT * FROM kategori_produk ORDER BY id_kategori DESC");
-                        while ($r = mysqli_fetch_assoc($q)):
+                        $hasil = mysqli_query($conn, "SELECT * FROM kategori_produk ORDER BY id_kategori DESC");
+                        while ($row = mysqli_fetch_assoc($hasil)) {
                         ?>
                             <tr>
-                                <td><?= $no++ ?></td>
-                                <td><?= htmlspecialchars($r['nama_kategori']) ?></td>
-                                <td><?= htmlspecialchars($r['deskripsi']) ?></td>
+                                <td><?php echo $no++; ?></td>
+                                <td><?php echo htmlspecialchars($row['nama_kategori']); ?></td>
+                                <td><?php echo htmlspecialchars($row['deskripsi']); ?></td>
                                 <td>
-                                    <a href="kategori.php?edit=<?= $r['id_kategori'] ?>" class="btn btn-sm btn-edit">Edit</a>
-                                    <a href="hapus.php?target=kategori&id=<?= $r['id_kategori'] ?>" class="btn btn-sm btn-hapus" onclick="return confirm('Hapus kategori ini?')">Hapus</a>
+                                    <a href="kategori.php?edit=<?php echo $row['id_kategori']; ?>" class="btn btn-sm btn-edit">Edit</a>
+                                    <a href="hapus.php?target=kategori&id=<?php echo $row['id_kategori']; ?>" class="btn btn-sm btn-hapus" onclick="return confirm('Hapus kategori ini?')">Hapus</a>
                                 </td>
                             </tr>
-                        <?php endwhile; ?>
+                        <?php } ?>
                         </tbody>
                     </table>
                 </div>
