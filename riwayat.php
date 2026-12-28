@@ -1,4 +1,18 @@
-<?php include 'koneksi.php'; ?>
+<?php
+include 'koneksi.php';
+
+$sql = "SELECT t.id_transaksi, t.tanggal, t.total, t.bayar, u.username,
+        GROUP_CONCAT(CONCAT(p.nama_produk, ' x', d.jumlah) SEPARATOR ', ') AS barang
+        FROM transaksi t
+        JOIN pengguna u ON u.id_pengguna = t.id_pengguna
+        JOIN detail_transaksi d ON d.id_transaksi = t.id_transaksi
+        JOIN produk p ON p.id_produk = d.id_produk
+        GROUP BY t.id_transaksi, t.tanggal, t.total, t.bayar, u.username
+        ORDER BY t.id_transaksi DESC";
+$query = mysqli_query($conn, $sql);
+?>
+<!DOCTYPE html>
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <title>Riwayat - Toko Ayudia</title>
@@ -15,26 +29,24 @@
         <div class="card-header">Riwayat Transaksi</div>
         <div class="card-body">
             <table class="table table-bordered table-striped">
-                <tr><th>Tanggal</th><th>Petugas</th><th>Barang</th><th>Total</th><th>Bayar</th></tr>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Petugas</th>
+                    <th>Barang</th>
+                    <th>Total</th>
+                    <th>Bayar</th>
+                </tr>
                 <?php
-                $q = mysqli_query($conn, "SELECT t.id_transaksi, t.tanggal, t.total, t.bayar, u.username,
-                        GROUP_CONCAT(CONCAT(p.nama_produk, ' x', d.jumlah) SEPARATOR ', ') AS barang
-                    FROM transaksi t
-                    JOIN pengguna u ON u.id_pengguna = t.id_pengguna
-                    JOIN detail_transaksi d ON d.id_transaksi = t.id_transaksi
-                    JOIN produk p ON p.id_produk = d.id_produk
-                    GROUP BY t.id_transaksi, t.tanggal, t.total, t.bayar, u.username
-                    ORDER BY t.id_transaksi DESC");
-                while ($r = mysqli_fetch_assoc($q)):
+                while ($row = mysqli_fetch_assoc($query)) {
                 ?>
                 <tr>
-                    <td><?= $r['tanggal'] ?></td>
-                    <td><?= htmlspecialchars($r['username']) ?></td>
-                    <td><?= htmlspecialchars($r['barang']) ?></td>
-                    <td>Rp <?= number_format($r['total'], 0, ',', '.') ?></td>
-                    <td>Rp <?= number_format($r['bayar'], 0, ',', '.') ?></td>
+                    <td><?php echo htmlspecialchars($row['tanggal']); ?></td>
+                    <td><?php echo htmlspecialchars($row['username']); ?></td>
+                    <td><?php echo htmlspecialchars($row['barang']); ?></td>
+                    <td>Rp <?php echo number_format($row['total'], 0, ',', '.'); ?></td>
+                    <td>Rp <?php echo number_format($row['bayar'], 0, ',', '.'); ?></td>
                 </tr>
-                <?php endwhile; ?>
+                <?php } ?>
             </table>
         </div>
     </div>
