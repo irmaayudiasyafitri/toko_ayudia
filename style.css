@@ -1,0 +1,100 @@
+body {
+    background-color: #faf5fa;
+    color: #2b262d;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.judul-toko {
+    color: #8e246c;
+    font-weight: 700;
+}
+
+.subjudul-toko {
+    color: #9d4edd;
+    font-size: 0.9rem;
+}
+
+.card {
+    border: 1px solid #f0d8e8;
+    border-radius: 10px;
+}
+
+.card .card-header {
+    background-color: #8e246c;
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-toko {
+    background-color: #8e246c;
+    border-color: #8e246c;
+    color: #fff;
+}
+
+.btn-toko:hover {
+    background-color: #6b1750;
+    border-color: #6b1750;
+    color: #fff;
+}
+
+.btn-toko-outline {
+    border-color: #8e246c;
+    color: #8e246c;
+    background-color: transparent;
+}
+
+.btn-toko-outline:hover {
+    background-color: #8e246c;
+    color: #fff;
+}
+
+.btn-simpan {
+    background-color: #0d9488;
+    border-color: #0d9488;
+    color: #fff;
+}
+
+.btn-simpan:hover {
+    background-color: #0f766e;
+    border-color: #0f766e;
+    color: #fff;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+}
+
+@media print {
+    .no-print {
+        display: none;
+    }
+
+    body {
+        background-color: #fff;
+    }
+}
+
+.btn-edit {
+    background-color: #a949a5;
+    border-color: #89578f;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background-color: #f17ba1;
+    border-color: #e5c1ef;
+    color: #fff;
+}
+
+.btn-hapus {
+    background-color: #714978;
+    border-color: #766c79;
+    color: #fff;
+}
+
+.btn-hapus:hover {
+    background-color: #8f1e38;
+    border-color: #8f1e38;
+    color: #fff;
+}
