@@ -35,6 +35,7 @@ $query = mysqli_query($conn, $sql);
                     <th>Barang</th>
                     <th>Total</th>
                     <th>Bayar</th>
+                    <th class="no-print">Aksi</th>
                 </tr>
                 <?php
                 while ($row = mysqli_fetch_assoc($query)) {
@@ -45,6 +46,9 @@ $query = mysqli_query($conn, $sql);
                     <td><?php echo htmlspecialchars($row['barang']); ?></td>
                     <td>Rp <?php echo number_format($row['total'], 0, ',', '.'); ?></td>
                     <td>Rp <?php echo number_format($row['bayar'], 0, ',', '.'); ?></td>
+                    <td class="no-print">
+    <a href="struk.php?id=<?php echo (int) $row['id_transaksi']; ?>" target="_blank">Cetak Struk</a>
+</td>
                 </tr>
                 <?php } ?>
             </table>

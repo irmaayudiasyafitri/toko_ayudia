@@ -2,7 +2,7 @@
 require_once 'koneksi.php';
 
 $pesan = "";
-
+$id_transaksi = 0;
 if (isset($_POST['bayar_sekarang'])) {
     $bayar = (int) $_POST['bayar'];
     $id_pengguna = isset($_SESSION['id_pengguna']) ? (int) $_SESSION['id_pengguna'] : 1;
@@ -73,6 +73,9 @@ include 'header.php';
 <?php
 if ($pesan != "") {
     echo "<p class='pesan'>" . htmlspecialchars($pesan) . "</p>";
+    if ($id_transaksi > 0) {
+        echo "<p><a href='struk.php?id=" . (int) $id_transaksi . "' target='_blank'>Cetak Struk #" . (int) $id_transaksi . "</a></p>";
+    }
 }
 ?>
 <form method="post">
