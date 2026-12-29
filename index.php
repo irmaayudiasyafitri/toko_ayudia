@@ -67,6 +67,7 @@ if (isset($_GET['cari'])) {
         <div>
             <a href="index.php" class="btn btn-toko">Produk</a>
             <a href="kategori.php" class="btn btn-toko-outline">Kategori</a>
+            <a href="pembayaran.php" class="btn btn-success">Beli / Kasir</a>
         </div>
     </div>
 
@@ -198,6 +199,7 @@ if (isset($_GET['cari'])) {
                                         </span>
                                     </td>
                                     <td>
+                                        <a href="pembayaran.php?produk=<?php echo (int) $row['id_produk']; ?>">Beli</a>
                                         <a href="index.php?edit=<?php echo $row['id_produk']; ?>" class="btn btn-warning btn-sm">Edit</a>
                                         <a href="hapus.php?target=produk&id=<?php echo $row['id_produk']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Hapus produk ini?')">Hapus</a>
                                     </td>
