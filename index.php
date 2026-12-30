@@ -67,8 +67,7 @@ if (isset($_GET['cari'])) {
         <div>
             <a href="index.php" class="btn btn-toko">Produk</a>
             <a href="kategori.php" class="btn btn-toko-outline">Kategori</a>
-            <a href="pembayaran.php" class="btn btn-success">Beli / Kasir</a>
-        </div>
+            <a href="pembayaran.php" class="btn btn-ungu-muda">Beli / Kasir</a>        </div>
     </div>
 
     <div class="row g-4">
@@ -119,7 +118,7 @@ if (isset($_GET['cari'])) {
                                 <option value="nonaktif" <?php if ($edit['status_aktif'] == 'nonaktif') echo 'selected'; ?>>Nonaktif</option>
                             </select>
                         </div>
-                        <button type="submit" name="simpan_produk" class="btn btn-success w-100">Simpan Produk</button>
+                        <button type="submit" name="simpan_produk" class="btn btn-ungu w-100">Simpan Produk</button>       
                         <?php if ($edit['id_produk'] != '') { ?>
                             <a href="index.php" class="btn btn-secondary w-100 mt-2">Batal</a>
                         <?php } ?>
@@ -152,7 +151,7 @@ if (isset($_GET['cari'])) {
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <button type="submit" class="btn btn-dark w-100">Filter</button>
+                           <button type="submit" class="btn btn-ungu w-100">Filter</button>
                         </div>
                     </form>
 
@@ -198,9 +197,9 @@ if (isset($_GET['cari'])) {
                                             <?php echo htmlspecialchars($row['status_aktif']); ?>
                                         </span>
                                     </td>
-                                    <td>
-                                        <a href="pembayaran.php?produk=<?php echo (int) $row['id_produk']; ?>">Beli</a>
-                                        <a href="index.php?edit=<?php echo $row['id_produk']; ?>" class="btn btn-warning btn-sm">Edit</a>
+                                    <td class="text-nowrap">
+                                        <a href="pembayaran.php?produk=<?php echo (int) $row['id_produk']; ?>" class="btn btn-ungu-muda btn-sm">Beli</a>
+                                        <a href="index.php?edit=<?php echo $row['id_produk']; ?>" class="btn btn-ungu btn-sm">Edit</a>
                                         <a href="hapus.php?target=produk&id=<?php echo $row['id_produk']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Hapus produk ini?')">Hapus</a>
                                     </td>
                                 </tr>

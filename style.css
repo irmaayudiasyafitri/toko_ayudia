@@ -98,3 +98,27 @@ body {
     border-color: #8f1e38;
     color: #fff;
 }
+
+.btn-ungu {
+    background-color: #7a1c7a;
+    border-color: #7a1c7a;
+    color: #fff;
+}
+
+.btn-ungu:hover {
+    background-color: #5e145e;
+    border-color: #5e145e;
+    color: #fff;
+}
+
+.btn-ungu-muda {
+    background-color: #9b309b;
+    border-color: #9b309b;
+    color: #fff;
+}
+
+.btn-ungu-muda:hover {
+    background-color: #7a1c7a;
+    border-color: #7a1c7a;
+    color: #fff;
+}
