@@ -16,6 +16,16 @@ $sql = "SELECT
         ORDER BY t.id_transaksi DESC";
 
 $query = mysqli_query($conn, $sql);
+
+$data_riwayat = array();
+$total_pendapatan = 0;
+
+if ($query) {
+    while ($r = mysqli_fetch_assoc($query)) {
+        $data_riwayat[] = $r;
+        $total_pendapatan += (float) $r['total'];
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -40,6 +50,11 @@ $query = mysqli_query($conn, $sql);
         </div>
     </div>
 
+    <div class="alert alert-success d-flex justify-content-between align-items-center mb-3">
+        <span>Total Pendapatan</span>
+        <strong>Rp <?php echo number_format($total_pendapatan, 0, ',', '.'); ?></strong>
+    </div>
+
     <div class="card shadow-sm">
         <div class="card-header">Riwayat Transaksi</div>
         <div class="card-body">
@@ -52,14 +67,14 @@ $query = mysqli_query($conn, $sql);
                     <th>Bayar</th>
                     <th class="no-print">Aksi</th>
                 </tr>
-                <?php while ($row = mysqli_fetch_assoc($query)) { ?>
+                <?php foreach ($data_riwayat as $row) { ?>
                 <tr>
                     <td><?php echo htmlspecialchars($row['tanggal']); ?></td>
                     <td><?php echo htmlspecialchars($row['nama_kasir']); ?></td>
                     <td><?php echo htmlspecialchars($row['barang'] ?? '-'); ?></td>
-                    <td>Rp <?php echo number_format((int) $row['total'], 0, ',', '.'); ?></td>
-                    <td>Rp <?php echo number_format((int) $row['bayar'], 0, ',', '.'); ?></td>
-                    <td class="no-print">
+                    <td class="text-nowrap">Rp <?php echo number_format((int) $row['total'], 0, ',', '.'); ?></td>
+                    <td class="text-nowrap">Rp <?php echo number_format((int) $row['bayar'], 0, ',', '.'); ?></td>
+                    <td class="no-print text-nowrap">
                         <a href="struk.php?id=<?php echo (int) $row['id_transaksi']; ?>" target="_blank" class="btn btn-sm btn-outline-dark">Cetak Struk</a>
                     </td>
                 </tr>
