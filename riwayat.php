@@ -50,36 +50,38 @@ if ($query) {
         </div>
     </div>
 
-    <div class="alert alert-success d-flex justify-content-between align-items-center mb-3">
-        <span>Total Pendapatan</span>
-        <strong>Rp <?php echo number_format($total_pendapatan, 0, ',', '.'); ?></strong>
+    <div class="d-flex justify-content-between align-items-center mb-3 p-3 rounded text-white no-print" style="background-color: #7a1c7a;">
+    <span>Total Pendapatan</span>
+    <strong class="text-nowrap">Rp <?php echo number_format($total_pendapatan, 0, ',', '.'); ?></strong>
     </div>
 
     <div class="card shadow-sm">
         <div class="card-header">Riwayat Transaksi</div>
         <div class="card-body">
-            <table class="table table-bordered table-striped">
-                <tr>
-                    <th>Tanggal</th>
-                    <th>Kasir</th>
-                    <th>Barang</th>
-                    <th>Total</th>
-                    <th>Bayar</th>
-                    <th class="no-print">Aksi</th>
-                </tr>
-                <?php foreach ($data_riwayat as $row) { ?>
-                <tr>
-                    <td><?php echo htmlspecialchars($row['tanggal']); ?></td>
-                    <td><?php echo htmlspecialchars($row['nama_kasir']); ?></td>
-                    <td><?php echo htmlspecialchars($row['barang'] ?? '-'); ?></td>
-                    <td class="text-nowrap">Rp <?php echo number_format((int) $row['total'], 0, ',', '.'); ?></td>
-                    <td class="text-nowrap">Rp <?php echo number_format((int) $row['bayar'], 0, ',', '.'); ?></td>
-                    <td class="no-print text-nowrap">
-                        <a href="struk.php?id=<?php echo (int) $row['id_transaksi']; ?>" target="_blank" class="btn btn-sm btn-outline-dark">Cetak Struk</a>
-                    </td>
-                </tr>
-                <?php } ?>
-            </table>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Kasir</th>
+                        <th>Barang</th>
+                        <th>Total</th>
+                        <th>Bayar</th>
+                        <th class="no-print">Aksi</th>
+                    </tr>
+                    <?php foreach ($data_riwayat as $row) { ?>
+                    <tr>
+                        <td class="text-nowrap"><?php echo htmlspecialchars($row['tanggal']); ?></td>
+                        <td><?php echo htmlspecialchars($row['nama_kasir']); ?></td>
+                        <td><?php echo htmlspecialchars($row['barang'] ?? '-'); ?></td>
+                        <td class="text-nowrap">Rp <?php echo number_format((int) $row['total'], 0, ',', '.'); ?></td>
+                        <td class="text-nowrap">Rp <?php echo number_format((int) $row['bayar'], 0, ',', '.'); ?></td>
+                        <td class="no-print text-nowrap">
+                            <a href="struk.php?id=<?php echo (int) $row['id_transaksi']; ?>" target="_blank" class="btn btn-sm btn-outline-dark text-nowrap">Cetak Struk</a>
+                        </td>
+                    </tr>
+                    <?php } ?>
+                </table>
+            </div>
         </div>
     </div>
 </div>
