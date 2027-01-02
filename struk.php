@@ -37,6 +37,7 @@ $kembalian = $trx['bayar'] - $trx['total'];
 <head>
     <meta charset="UTF-8">
     <title>Struk #<?php echo (int) $trx['id_transaksi']; ?> - Toko Ayudia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
         .struk-box {
@@ -62,11 +63,24 @@ $kembalian = $trx['bayar'] - $trx['total'];
         .struk-table td {
             padding: 5px 0;
             font-size: 0.9rem;
+            vertical-align: top;
         }
         .struk-total {
             border-top: 1px dashed #ccc;
             padding-top: 8px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+        }
+        .struk-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+        .struk-footer {
+            text-align: center;
+            border-top: 1px dashed #ccc;
+            padding-top: 10px;
+            margin-top: 12px;
+            font-size: 0.85rem;
         }
         .struk-aksi {
             margin-top: 16px;
@@ -80,6 +94,9 @@ $kembalian = $trx['bayar'] - $trx['total'];
                 margin: 0;
                 border: none;
                 padding: 0;
+            }
+            .no-print {
+                display: none !important;
             }
         }
     </style>
@@ -113,14 +130,27 @@ $kembalian = $trx['bayar'] - $trx['total'];
     </table>
 
     <div class="struk-total">
-        <div>Total: <strong>Rp <?php echo number_format($trx['total'], 0, ',', '.'); ?></strong></div>
-        <div>Bayar: Rp <?php echo number_format($trx['bayar'], 0, ',', '.'); ?></div>
-        <div>Kembali: Rp <?php echo number_format(max(0, $kembalian), 0, ',', '.'); ?></div>
+        <div class="struk-row">
+            <span>Total</span>
+            <strong>Rp <?php echo number_format($trx['total'], 0, ',', '.'); ?></strong>
+        </div>
+        <div class="struk-row">
+            <span>Bayar</span>
+            <span>Rp <?php echo number_format($trx['bayar'], 0, ',', '.'); ?></span>
+        </div>
+        <div class="struk-row">
+            <span>Kembali</span>
+            <span>Rp <?php echo number_format(max(0, $kembalian), 0, ',', '.'); ?></span>
+        </div>
+    </div>
+
+    <div class="struk-footer">
+        Terima kasih telah berbelanja di Toko Ayudia!
     </div>
 
     <div class="struk-aksi no-print">
-        <button type="button" class="btn-toko" onclick="window.print()">Cetak Struk</button>
-        <a href="riwayat.php">Kembali</a>
+        <button type="button" class="btn btn-ungu btn-sm" onclick="window.print()">Cetak Struk</button>
+        <a href="riwayat.php" class="btn btn-ungu-muda btn-sm">Kembali</a>
     </div>
 </div>
 </body>
